@@ -34,18 +34,6 @@ defmodule AocElixir.Solutions.Y15.Day04Test do
     assert {:ok, @part_one_solution} == AoC.run(2015, 4, :part_one)
   end
 
-  # test "part two example" do
-  #   input = ~S"""
-  #   This is an
-  #   example input.
-  #   replace with
-  #   an example from
-  #   the AoC website.
-  #   """
-  #
-  #   assert CHANGE_ME == solve(input, :part_two)
-  # end
-
   @part_two_solution 9_958_218
 
   test "part two solution" do

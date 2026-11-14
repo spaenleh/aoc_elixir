@@ -7,26 +7,19 @@ defmodule AocElixir.Solutions.Y15.Day04 do
   end
 
   def part_one(key) do
-    search_key(key, 1, 5) |> IO.inspect()
+    search_key(key, 5)
   end
 
   def part_two(key) do
-    search_key(key, 1, 6)
+    search_key(key, 6)
   end
 
-  def search_key(key, number, zeros) do
-    case is_advent_coin(key, number, zeros) do
-      true -> number
-      false -> search_key(key, number + 1, zeros)
-    end
+  def search_key(key, zeros) do
+    Stream.iterate(1, &(&1 + 1)) |> Enum.find(&advent_coin?(key, &1, zeros))
   end
 
-  defp is_advent_coin(key, number, zeros) when is_binary(key) and is_integer(number) do
-    hash =
-      :crypto.hash(:md5, "#{key}#{number}")
-      |> Base.encode16()
-      |> String.graphemes()
-
-    Enum.slice(hash, 0, zeros) |> Enum.all?(fn a -> a == "0" end)
+  defp advent_coin?(key, number, zeros)
+       when is_binary(key) and is_integer(number) do
+    match?(<<0::size(4 * ^zeros), _::bitstring>>, :crypto.hash(:md5, "#{key}#{number}"))
   end
 end
