@@ -37,7 +37,6 @@ defmodule AocElixir.Solutions.Y15.Day03Test do
   end
 
   @part_one_solution 2081
-
   test "part one solution" do
     assert {:ok, @part_one_solution} == AoC.run(2015, 3, :part_one)
   end
@@ -53,7 +52,6 @@ defmodule AocElixir.Solutions.Y15.Day03Test do
   end
 
   @part_two_solution 2341
-
   test "part two solution" do
     assert {:ok, @part_two_solution} == AoC.run(2015, 3, :part_two)
   end

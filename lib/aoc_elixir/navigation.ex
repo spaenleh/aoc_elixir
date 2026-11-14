@@ -3,20 +3,24 @@ defmodule AocElixir.Navigation do
     defstruct x: 0, y: 0
   end
 
+  defimpl Inspect, for: Position do
+    def inspect(%Position{x: x, y: y}, _) do
+      "{#{x}, #{y}}"
+    end
+  end
+
   defmodule PositionCounter do
-    defstruct position: %AocElixir.Navigation.Position{}, visited: Map.new()
+    defstruct position: %AocElixir.Navigation.Position{},
+              visited: MapSet.put(MapSet.new(), %Position{})
 
-    def store_current(%PositionCounter{position: position, visited: visited}) do
-      visited = visited |> Map.update(position, 1, fn c -> c + 1 end)
-      %PositionCounter{position: position, visited: visited}
+    def record(%PositionCounter{visited: visited}, new_pos) do
+      %PositionCounter{position: new_pos, visited: MapSet.put(visited, new_pos)}
     end
 
-    def advance(%PositionCounter{position: pos, visited: visited}, new_pos) do
-      visited = visited |> Map.update(pos, 1, fn c -> c + 1 end)
-      %PositionCounter{position: new_pos, visited: visited}
+    def location_count(counter) do
+      counter.visited
+      |> MapSet.size()
     end
-
-    def location_count(counter), do: counter.visited |> map_size
   end
 
   alias AocElixir.Navigation.Position
@@ -35,13 +39,10 @@ defmodule AocElixir.Navigation do
   def move_to(position, @east), do: %Position{x: position.x + 1, y: position.y}
   def move_to(position, @west), do: %Position{x: position.x - 1, y: position.y}
 
-  def trace([], counter) do
-    counter |> PositionCounter.store_current()
-  end
-
-  def trace([direction | rest_itinerary], counter) when is_list(rest_itinerary) do
-    new_pos = move_to(counter.position, direction)
-    counter = counter |> PositionCounter.advance(new_pos)
-    trace(rest_itinerary, counter)
+  def walk(path) do
+    path
+    |> Enum.reduce(%PositionCounter{}, fn dir, store ->
+      PositionCounter.record(store, move_to(store.position, dir))
+    end)
   end
 end
