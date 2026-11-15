@@ -12,23 +12,11 @@ defmodule AocElixir.Solutions.Y15.Day06Test do
     apply(Solution, part, [problem])
   end
 
-  test "part one example" do
-    input = ~S"""
-    This is an
-    example input.
-    replace with
-    an example from
-    the AoC website.
-    """
+  @part_one_solution 377_891
 
-    assert CHANGE_ME == solve(input, :part_one)
+  test "part one solution" do
+    assert {:ok, @part_one_solution} == AoC.run(2015, 6, :part_one)
   end
-
-  # @part_one_solution CHANGE_ME
-  #
-  # test "part one solution" do
-  #   assert {:ok, @part_one_solution} == AoC.run(2015, 6, :part_one)
-  # end
 
   # test "part two example" do
   #   input = ~S"""

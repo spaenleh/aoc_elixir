@@ -28,30 +28,31 @@ defmodule AocElixir.Solutions.Y15.Day06 do
   end
 
   defp compute(instructions) do
-    Stream.flat_map(0..999, fn y ->
-      Stream.map(0..999, fn x ->
-        instructions
-        |> Enum.reduce(:off, fn {inst, coords}, status ->
-          if inside?(coords, x, y) do
-            to_status(inst, status)
-          else
-            status
-          end
-        end)
-      end)
-    end)
-    |> Enum.count(&(&1 == :on))
+    index = fn x, y -> y * 1000 + x + 1 end
+
+    grid = :atomics.new(1000 * 1000, [])
+
+    for {op, [s_x, s_y, e_x, e_y]} <- instructions do
+      for y <- s_y..e_y, x <- s_x..e_x do
+        case op do
+          :on ->
+            :atomics.put(grid, index.(x, y), 1)
+
+          :off ->
+            :atomics.put(grid, index.(x, y), 0)
+
+          :toggle ->
+            v = :atomics.get(grid, index.(x, y))
+            :atomics.put(grid, index.(x, y), toggle(v))
+        end
+      end
+    end
+
+    for(y <- 0..999, x <- 0..999, do: :atomics.get(grid, index.(x, y))) |> Enum.sum()
   end
 
-  defp inside?([start_x, start_y, end_x, end_y], x, y) do
-    x >= start_x && x <= end_x && y >= start_y && y <= end_y
-  end
-
-  defp to_status(:toggle, status), do: toggle(status)
-  defp to_status(status, _), do: status
-
-  defp toggle(:on), do: :off
-  defp toggle(:off), do: :on
+  defp toggle(0), do: 1
+  defp toggle(1), do: 0
 
   def part_one(problem) do
     problem |> compute()
