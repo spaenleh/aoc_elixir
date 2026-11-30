@@ -136,3 +136,29 @@ For example if you open 3 and close 4 you get `-1`. This was easily accomplished
 
 For part two however, the story was different, I did not see a way to do it at a functional "higher order" way. So I resorted to use a "simple" while.
 I used `Enum.reduce_while/3` which allows to iterate over a collection while keeping an accumulator and also exit early by returning `{:halt, acc}` instead of `{:cont, acc}`. This was very natural to write.
+
+## Usage
+
+This repo uses the [`aoc`](https://hexdocs.pm/aoc) hex package to manage inputs, tests and boilerplate.
+
+Save your Advent of Code session cookie in `$HOME/.adventofcode.session` so the inputs can be downloaded, then run `mix deps.get`.
+
+All commands default to today's year and day. Pass `--year`/`-y` and `--day`/`-d` to target another puzzle.
+
+```bash
+mix aoc.create          # download the input, generate the solution and test modules
+mix aoc.open            # open the puzzle page in the browser
+mix aoc.test            # run the tests for the puzzle
+mix aoc.run             # run the solution against the real input
+mix aoc.run -p 1        # run only part 1
+mix aoc.run --benchmark # run repeatedly for 5 seconds and print timing statistics
+```
+
+To work on an older puzzle without repeating the options, set custom defaults:
+
+```bash
+mix aoc.set -y 2015 -d 4 # use 2015 day 4 as the default
+mix aoc.set --reset      # back to today's date
+```
+
+Run `mix help aoc.<command>` for the full options of a command.
