@@ -16,11 +16,11 @@ defmodule AocElixir.Solutions.Y26.Day01 do
 
   def part_one(problem) do
     problem
-    |> get_counts(&(&1 >= &2))
+    |> get_counts(:desc)
   end
 
   def part_two(problem) do
     problem
-    |> get_counts(&(&1 <= &2))
+    |> get_counts(:asc)
   end
 end
