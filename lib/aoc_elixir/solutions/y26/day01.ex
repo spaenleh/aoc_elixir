@@ -6,21 +6,21 @@ defmodule AocElixir.Solutions.Y26.Day01 do
     |> Input.stream_to_integers()
   end
 
+  defp get_counts(list, sorter) do
+    list
+    |> Enum.frequencies()
+    |> Enum.sort_by(&elem(&1, 1), sorter)
+    |> Enum.take(3)
+    |> Enum.reduce(1, fn v, acc -> acc * elem(v, 0) end)
+  end
+
   def part_one(problem) do
     problem
-    |> Enum.frequencies()
-    |> Enum.sort(&(elem(&1, 1) >= elem(&2, 1)))
-    |> Enum.take(3)
-    |> Enum.map(&elem(&1, 0))
-    |> Enum.reduce(1, fn acc, v -> acc * v end)
+    |> get_counts(&(&1 >= &2))
   end
 
   def part_two(problem) do
     problem
-    |> Enum.frequencies()
-    |> Enum.sort(&(elem(&1, 1) <= elem(&2, 1)))
-    |> Enum.take(3)
-    |> Enum.map(&elem(&1, 0))
-    |> Enum.reduce(1, fn acc, v -> acc * v end)
+    |> get_counts(&(&1 <= &2))
   end
 end
