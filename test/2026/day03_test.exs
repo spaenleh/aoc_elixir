@@ -185,9 +185,9 @@ defmodule AocElixir.Solutions.Y26.Day03Test do
              )
   end
 
-  # @part_two_solution CHANGE_ME
-  #
-  # test "part two solution" do
-  #   assert {:ok, @part_two_solution} == AoC.run(2026, 3, :part_two)
-  # end
+  @part_two_solution 912
+
+  test "part two solution" do
+    assert {:ok, @part_two_solution} == AoC.run(2026, 3, :part_two)
+  end
 end
