@@ -1,4 +1,6 @@
 defmodule AocElixir.Grid do
+  alias AocElixir.Point
+
   @neighbours_offsets [
     {-1, -1},
     {-1, 0},
@@ -28,7 +30,7 @@ defmodule AocElixir.Grid do
     |> IO.puts()
   end
 
-  def neighbors(grid, row, col) when is_list(grid) and is_integer(row) and is_integer(col) do
+  def neighbors(grid, col, row) when is_list(grid) and is_integer(row) and is_integer(col) do
     Enum.map(@neighbours_offsets, fn {dr, dc} ->
       r = row + dr
       c = col + dc
@@ -58,10 +60,18 @@ defmodule AocElixir.Grid do
   end
 
   def where(grid, char) when is_binary(char) do
-    for {row, r} <- Enum.with_index(grid),
-        {cell, c} <- Enum.with_index(row),
+    for {row, y} <- Enum.with_index(grid),
+        {cell, x} <- Enum.with_index(row),
         cell == char,
-        do: {r, c}
+        do: {x, y}
+  end
+
+  def to_point_where(grid, char)
+      when is_binary(char) do
+    for {row, y} <- Enum.with_index(grid),
+        {cell, x} <- Enum.with_index(row),
+        cell == char,
+        do: %Point{x: x, y: y}
   end
 
   def update(grid, {x, y}, value) do

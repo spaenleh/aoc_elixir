@@ -1,32 +1,31 @@
 defmodule AocElixir.Solutions.Y26.Day03 do
   alias AocElixir.Grid
+  alias AocElixir.Point
   alias AoC.Input
-
-  @tree "#"
 
   def parse(input, _part) do
     Input.stream_file_lines(input, trim: true)
     |> Enum.map(&String.graphemes/1)
-    |> Grid.where(@tree)
+    |> Grid.to_point_where("#")
   end
 
-  defp square?(p1, p2), do: elem(p1, 0) - elem(p2, 0) == elem(p1, 1) - elem(p2, 1)
+  defp square?(p1, p2), do: p1.x - p2.x == p1.y - p2.y
 
   def part_one(grid) do
     grid
     |> Enum.map(fn p1 ->
       row_candidates =
         grid
-        |> Enum.filter(fn p -> elem(p, 1) == elem(p1, 1) and elem(p, 0) > elem(p1, 0) end)
+        |> Enum.filter(fn p -> p.y == p1.y and p.x > p1.x end)
 
       col_candidates =
         grid
-        |> Enum.filter(fn p -> elem(p, 0) == elem(p1, 0) and elem(p, 1) > elem(p1, 1) end)
+        |> Enum.filter(fn p -> p.x == p1.x and p.y > p1.y end)
 
       for(
         c1 <- row_candidates,
         c2 <- col_candidates,
-        do: {elem(c1, 0), elem(c2, 1)}
+        do: %Point{x: c1.x, y: c2.y}
       )
       |> Enum.filter(fn c3 -> square?(p1, c3) and Enum.member?(grid, c3) end)
       |> Enum.count()
@@ -34,8 +33,8 @@ defmodule AocElixir.Solutions.Y26.Day03 do
     |> Enum.sum()
   end
 
-  defp inside_bounds?(coords) do
-    elem(coords, 0) >= 0 and elem(coords, 1) >= 0
+  defp inside_bounds?(%Point{} = coords) do
+    coords.x >= 0 and coords.y >= 0
   end
 
   def part_two(grid) do
@@ -44,30 +43,22 @@ defmodule AocElixir.Solutions.Y26.Day03 do
       # find the candidates that are in the lower right quadrant
       grid
       |> Enum.filter(fn c ->
-        elem(c, 0) > elem(p1, 0) and elem(c, 1) >= elem(p1, 1) and c != p1
+        c.x > p1.x and c.y >= p1.y and c != p1
       end)
-      # |> IO.inspect(label: "candidate 1")
       |> Enum.map(fn c ->
-        y_diff =
-          elem(c, 0) - elem(p1, 0)
-
-        # |> IO.inspect(label: "y_diff")
-
         x_diff =
-          elem(c, 1) - elem(p1, 1)
+          c.x - p1.x
 
-        # |> IO.inspect(label: "x_diff")
+        y_diff =
+          c.y - p1.y
 
         c2_coords =
-          {elem(p1, 0) + x_diff, elem(p1, 1) - y_diff}
-
-        # |> IO.inspect(label: "c2_coords")
+          %Point{x: p1.x - y_diff, y: p1.y + x_diff}
 
         if inside_bounds?(c2_coords) and Enum.member?(grid, c2_coords) do
-          c3_coords = {elem(c2_coords, 0) + y_diff, elem(c2_coords, 1) + x_diff}
+          c3_coords = %Point{x: c2_coords.x + x_diff, y: c2_coords.y + y_diff}
 
           if Enum.member?(grid, c3_coords) do
-            # "found" |> IO.inspect()
             1
           else
             0
@@ -76,7 +67,6 @@ defmodule AocElixir.Solutions.Y26.Day03 do
           0
         end
       end)
-      # |> IO.inspect()
       |> Enum.sum()
     end)
     |> Enum.sum()

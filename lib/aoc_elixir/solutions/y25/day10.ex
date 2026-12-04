@@ -55,24 +55,25 @@ defmodule AocElixir.Solutions.Y25.Day10 do
   def part_one(problem) do
     problem
     |> Enum.map(fn {target_light, buttons, _} ->
-      target_light |> IO.inspect(label: "target", charlists: false)
+      # target_light |> IO.inspect(label: "target", charlists: false)
 
       buttons
       |> all_combinations()
-      |> IO.inspect(label: "combinations", charlists: false)
+      # |> IO.inspect(label: "combinations", charlists: false)
       |> Enum.reduce_while(0, fn combination, _ ->
         result_lights =
           combination
-          |> IO.inspect(label: "comb", charlists: false)
+          # |> IO.inspect(label: "comb", charlists: false)
           |> Enum.reduce(0, fn num, acc ->
             bxor(acc, num)
           end)
-          |> IO.inspect(label: "res")
+
+        # |> IO.inspect(label: "res")
 
         case target_light == result_lights do
           true ->
-            combination
-            |> IO.inspect(label: "found", charlists: false)
+            # combination
+            # |> IO.inspect(label: "found", charlists: false)
 
             {:halt, length(combination)}
 
@@ -80,7 +81,8 @@ defmodule AocElixir.Solutions.Y25.Day10 do
             {:cont, 0}
         end
       end)
-      |> IO.inspect()
+
+      # |> IO.inspect()
     end)
     |> Enum.sum()
   end

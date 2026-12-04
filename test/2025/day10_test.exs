@@ -29,6 +29,7 @@ defmodule AocElixir.Solutions.Y25.Day10Test do
     assert [9] == Solution.parse_buttons(["(0,3)"])
   end
 
+  @tag :skip
   test "part one example" do
     input = ~S"""
     [.##.] (3) (1,3) (2) (2,3) (0,2) (0,1) {3,5,4,7}

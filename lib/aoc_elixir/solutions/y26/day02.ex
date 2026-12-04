@@ -9,6 +9,7 @@ defmodule AocElixir.Solutions.Y26.Day02 do
     b: %{v: 1, r: 2, o: 3, y: 4, g: 5, b: 6},
     v: %{r: 1, o: 2, y: 3, g: 4, b: 5, v: 6}
   }
+  @track ["r", "o", "y", "g", "b", "v"]
 
   def parse(input, _part) do
     Input.read!(input) |> String.trim() |> String.graphemes()
@@ -23,6 +24,12 @@ defmodule AocElixir.Solutions.Y26.Day02 do
     end)
     |> elem(1)
   end
+
+  # def part_one_v2(problem) do
+  #   for v <- problem do
+  #
+  #   end
+  # end
 
   def part_two(problem) do
     counts =
