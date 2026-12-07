@@ -55,13 +55,13 @@ defmodule AocElixir.Solutions.Y26.Day06 do
       |> IO.inspect(label: "candid")
       |> Enum.find(fn v ->
         v |> IO.inspect(label: "cand")
-        is_border = Enum.member?(border, v) |> IO.inspect(label: "is_border")
-        node_size = Map.get(graph, v) |> MapSet.size() |> IO.inspect(label: "node_size")
-        !is_border and node_size <= 3
+        # is_border = Enum.member?(border, v) |> IO.inspect(label: "is_border")
+        # node_size = Map.get(graph, v) |> MapSet.size() |> IO.inspect(label: "node_size")
+        # !is_border and node_size <= 3
       end)
       |> IO.inspect(label: "next")
 
-    elem(Enum.at(border, 0), 0) |> IO.inspect(label: "first border")
+    # elem(Enum.at(border, 0), 0) |> IO.inspect(label: "first border")
 
     Graph.delete(graph, current_node)
   end
