@@ -27,7 +27,8 @@ defmodule AocElixir.Solutions.Y26.Day05 do
     MapSet.union(one_op, two_ops) |> MapSet.union(three_ops) |> Enum.sum()
   end
 
-  # def part_two(problem) do
-  #   problem
-  # end
+  def part_two(problem) do
+    # 1...10000 |> 
+    0
+  end
 end

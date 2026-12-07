@@ -1,6 +1,8 @@
 defmodule AocElixir.Coords do
   alias AocElixir.Point
   alias AocElixir.Vector
+
+  @derive JSON.Encoder
   defstruct [:x, :y]
 
   def new([x, y]) do

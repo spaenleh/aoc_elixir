@@ -7,7 +7,8 @@ defmodule AocElixir.Solutions.Y26.Day07 do
     Input.stream_file_lines(input, trim: true)
     |> Enum.reduce(Map.new(), fn line, acc ->
       {name, value} = parse_line(line)
-      Map.put(acc, name, value)
+
+      Map.update(acc, name, [value], fn v -> v ++ [value] end)
     end)
   end
 
@@ -36,10 +37,24 @@ defmodule AocElixir.Solutions.Y26.Day07 do
   end
 
   def part_one(instructions) do
-    instructions |> HatInstructor.get_coords("SHOVEL") |> Coords.to_string()
+    instructions |> HatInstructor.get_coords("SHOVEL") |> elem(1) |> Coords.to_string()
   end
 
-  # def part_two(problem) do
-  #   problem
-  # end
+  def part_two(problem) do
+    instrs = problem |> add_reciprocal()
+    instrs |> Enum.find(&(elem(&1, 0) == "X")) |> IO.inspect()
+
+    instrs |> HatInstructor.get_coords("X") |> elem(1) |> Coords.to_string()
+  end
+
+  defp add_reciprocal(instrs) do
+    reciprocals =
+      for {source, defs} <- instrs,
+          {:offset, target, %Coords{x: x, y: y}} <- defs do
+        {target, {:offset, source, %Coords{x: -x, y: -y}}}
+      end
+      |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+
+    Map.merge(instrs, reciprocals, fn _name, defs, extra -> defs ++ extra end)
+  end
 end
