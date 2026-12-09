@@ -1,5 +1,6 @@
 defmodule AocElixir.Solutions.Y26.Day08 do
   alias AoC.Input
+  alias AocElixir.PasswordWord
 
   def parse(input, _part) do
     [seed_str, start_str, length_str] =
@@ -20,15 +21,11 @@ defmodule AocElixir.Solutions.Y26.Day08 do
   end
 
   defp generate_pass(seed, step, target_length) do
-    # step |> IO.inspect(label: "step")
     range = step..(2 * step)
-    # |> IO.inspect(label: "range")
     new_part = String.slice(seed, range)
 
     seed =
       seed <> String.reverse(new_part)
-
-    # |> IO.inspect(label: "new")
 
     if String.length(seed) > target_length do
       seed
@@ -38,12 +35,14 @@ defmodule AocElixir.Solutions.Y26.Day08 do
   end
 
   def part_two({seed, start_pos, pass_length}) do
-    pass =
-      generate_pass(seed, 0, start_pos + pass_length + 100_000_000_000_000)
+    start = start_pos + 100_000_000_000_000 - 1
+    end_pos = start + pass_length - 1
 
-    pass
-    |> String.slice(
-      (start_pos - 1 + 100_000_000_000_000)..(start_pos + pass_length - 2 + 100_000_000_000_000)
-    )
+    start..end_pos
+    |> Enum.map(fn pos ->
+      IO.inspect(label: "=======")
+      PasswordWord.letter_at(pos, seed)
+    end)
+    |> Enum.join("")
   end
 end
