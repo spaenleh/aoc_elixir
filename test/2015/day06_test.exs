@@ -3,14 +3,14 @@ defmodule AocElixir.Solutions.Y15.Day06Test do
   alias AocElixir.Solutions.Y15.Day06, as: Solution, warn: false
   use ExUnit.Case, async: true
 
-  defp solve(input, part) do
-    problem =
-      input
-      |> Input.as_file()
-      |> Solution.parse(part)
-
-    apply(Solution, part, [problem])
-  end
+  # defp solve(input, part) do
+  #   problem =
+  #     input
+  #     |> Input.as_file()
+  #     |> Solution.parse(part)
+  #
+  #   apply(Solution, part, [problem])
+  # end
 
   @part_one_solution 377_891
 
