@@ -38,9 +38,41 @@ defmodule AocElixir.BoardFixerTest do
       L-J#LJ
       """
 
-      fixed_baord = BoardFixer.fix(BoardFixer.to_board(input)) |> BoardFixer.from_board()
+      fixed_board = BoardFixer.fix(BoardFixer.to_board(input)) |> BoardFixer.from_board()
 
-      assert sol == fixed_baord
+      assert sol == fixed_board
+    end
+
+    test "fix large example" do
+      input = ~S"""
+      ..........
+      .|.F..|...
+      ..|....-..
+      ...L.F-..J
+      L...#...-.
+      .....-...|
+      ..7#L..|..
+      |.........
+      ..||..-.-.
+      ..........
+      """
+
+      sol = ~S"""
+      F7F-.....7
+      |||F..|L..
+      ..||FJL-..
+      ...LJF-..J
+      L..7#L..-7
+      F..JF-.F7|
+      |F7#L..|||
+      |||F...JLJ
+      ||||..---7
+      LJLJL----J
+      """
+
+      fixed_board = BoardFixer.fix(BoardFixer.to_board(input)) |> BoardFixer.from_board()
+
+      assert sol == fixed_board
     end
   end
 end

@@ -10,6 +10,7 @@ defmodule AocElixir.Solutions.Y26.Day09 do
   def part_one(problem) do
     problem
     |> BoardFixer.display()
+    |> BoardFixer.fix()
     |> BoardFixer.compute_print_cost()
   end
 
