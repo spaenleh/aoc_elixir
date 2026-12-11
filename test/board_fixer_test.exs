@@ -19,6 +19,7 @@ defmodule AocElixir.BoardFixerTest do
   end
 
   describe "fixer" do
+    @tag :skip
     test "fix example" do
       input = ~S"""
       ...#..

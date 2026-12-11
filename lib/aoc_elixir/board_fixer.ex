@@ -11,6 +11,7 @@ defmodule AocElixir.BoardFixer do
     # bottom
     {0, 1}
   ]
+  defguardp is_conn?(a) when a == :strong or a == :weak
 
   defp factor(x, y) do
     y + x * 1000 + 1
@@ -63,24 +64,23 @@ defmodule AocElixir.BoardFixer do
                   cell = Grid.at(board, y + y_off, x + x_off)
                   connects(cell, idx)
                 end)
-                |> IO.inspect()
                 |> case do
-                  [a, a, false, false] when a == :weak or a == :strong ->
+                  [a, b, false, false] when is_conn?(a) and is_conn?(b) ->
                     "J"
 
-                  [a, false, a, false] when a == :weak or :strong ->
+                  [a, false, b, false] when is_conn?(a) and is_conn?(b) ->
                     "-"
 
-                  [a, false, false, a] when a == :weak or a == :strong ->
+                  [a, false, false, b] when is_conn?(a) and is_conn?(b) ->
                     "7"
 
-                  [false, a, a, false] when a == :weak or a == :strong ->
+                  [false, a, b, false] when is_conn?(a) and is_conn?(b) ->
                     "L"
 
-                  [false, a, false, a] when a == :weak or a == :strong ->
+                  [false, a, false, b] when is_conn?(a) and is_conn?(b) ->
                     "|"
 
-                  [false, false, a, a] when a == :weak or a == :strong ->
+                  [false, false, a, b] when is_conn?(a) and is_conn?(b) ->
                     "F"
 
                   [:strong, a, b, :strong] when a != :strong and b != :strong ->
@@ -107,7 +107,6 @@ defmodule AocElixir.BoardFixer do
               else
                 v
               end
-              |> IO.inspect(label: "new")
 
             modified =
               if v != new_v do
@@ -115,7 +114,6 @@ defmodule AocElixir.BoardFixer do
               else
                 modified
               end
-              |> IO.inspect(label: "modified")
 
             {row ++ [new_v], modified}
           end)
@@ -123,8 +121,7 @@ defmodule AocElixir.BoardFixer do
         {rows ++ [new_line], changed_count + count}
       end)
 
-    display(new_board)
-    changed |> IO.inspect(label: "chagned")
+    # display(new_board)
 
     if changed == 0 do
       new_board

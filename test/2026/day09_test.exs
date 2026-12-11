@@ -53,12 +53,12 @@ defmodule AocElixir.Solutions.Y26.Day09Test do
     assert 1_853_455 == solve(input, :part_one)
   end
 
-  # @tag :solution
-  # @part_one_solution CHANGE_ME
-  #
-  # test "part one solution" do
-  #   assert {:ok, @part_one_solution} == AoC.run(2026, 9, :part_one)
-  # end
+  @tag :solution
+  @part_one_solution 7_917_554_176
+
+  test "part one solution" do
+    assert {:ok, @part_one_solution} == AoC.run(2026, 9, :part_one)
+  end
 
   # test "part two example" do
   #   input = ~S"""
