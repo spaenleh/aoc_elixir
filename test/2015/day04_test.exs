@@ -29,12 +29,14 @@ defmodule AocElixir.Solutions.Y15.Day04Test do
   end
 
   @part_one_solution 346_386
+  @tag :solution
 
   test "part one solution" do
     assert {:ok, @part_one_solution} == AoC.run(2015, 4, :part_one)
   end
 
   @part_two_solution 9_958_218
+  @tag :solution
 
   test "part two solution" do
     assert {:ok, @part_two_solution} == AoC.run(2015, 4, :part_two)

@@ -36,6 +36,7 @@ defmodule AocElixir.Solutions.Y15.Day03Test do
     assert 2 == solve(input, :part_one)
   end
 
+  @tag :solution
   @part_one_solution 2081
   test "part one solution" do
     assert {:ok, @part_one_solution} == AoC.run(2015, 3, :part_one)
@@ -51,6 +52,7 @@ defmodule AocElixir.Solutions.Y15.Day03Test do
              )
   end
 
+  @tag :solution
   @part_two_solution 2341
   test "part two solution" do
     assert {:ok, @part_two_solution} == AoC.run(2015, 3, :part_two)

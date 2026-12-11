@@ -53,6 +53,7 @@ defmodule AocElixir.Solutions.Y26.Day09Test do
     assert 1_853_455 == solve(input, :part_one)
   end
 
+  # @tag :solution
   # @part_one_solution CHANGE_ME
   #
   # test "part one solution" do

@@ -13,6 +13,7 @@ defmodule AocElixir.Solutions.Y15.Day06Test do
   # end
 
   @part_one_solution 377_891
+  @tag :solution
 
   test "part one solution" do
     assert {:ok, @part_one_solution} == AoC.run(2015, 6, :part_one)
